@@ -30,9 +30,16 @@ namespace App1.Baza
                 CREATE TABLE IF NOT EXISTS UZYTKOWNICY (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     LOGIN TEXT NOT NULL,
-                    HashHasl TEXT NOT NULL
+                    HashHaslo TEXT NOT NULL,
+                    ROLA Text
                 );";
                 command.ExecuteNonQuery();
+                command.CommandText = @"
+                INSERT INTO UZYTKOWNICY (login, haslo, rola)
+                VALUES ('admin', 'Admin@1', 'A'
+                );";
+                command.ExecuteNonQuery();
+
 
                 UstawWersje(connection, 1);
                 wersja = 1;
