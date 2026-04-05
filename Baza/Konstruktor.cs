@@ -61,7 +61,7 @@ namespace App1.Baza
         {
             using var sha = SHA256.Create();
             byte[] bytes = Encoding.UTF8.GetBytes(haslo);
-            byte[] hash = sha.ComputeHash(bytes);
+            byte[] hash = SHA256.HashData(bytes);
             return Convert.ToBase64String(hash);
         }
     }

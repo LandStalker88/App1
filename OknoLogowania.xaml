@@ -13,6 +13,6 @@
         <TextBlock Text="Hasło:"/>
         <PasswordBox x:Name="txtHaslo" Width="200" PlaceholderText="Wpisz hasło"/>
 
-        <Button x:Name="btnZaloguj" Content="Zaloguj" Width="100" Click="btnZaloguj_Click"/>
+        <Button x:Name="Zaloguj" Content="Zaloguj" Width="100" Click="Zaloguj_Click"/>
     </StackPanel>
 </Window>

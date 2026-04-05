@@ -15,10 +15,12 @@
 
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="OknoLogowania.xaml" />
+  </ItemGroup>
+  <ItemGroup>
     <Page Remove="Kontrahenci.xaml" />
     <Page Remove="KsefSprzedaz.xaml" />
     <Page Remove="KsefZakup.xaml" />
-    <Page Remove="OknoLogowania.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -54,9 +56,9 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260317003" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="OknoLogowania.xaml">
+    <Page Update="OknoLogowania.xaml">
       <Generator>MSBuild:Compile</Generator>
-    </None>
+    </Page>
     <None Update="Słowniki\Kontrahenci.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
