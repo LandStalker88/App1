@@ -34,10 +34,15 @@ namespace App1.Baza
                     ROLA Text
                 );";
                 command.ExecuteNonQuery();
+                // Dodanie konta admin przy pierwszym uruchomieniu
+                string hashAdmin = HashHaslo("admin"); // domyślne hasło: admin
+
+
                 command.CommandText = @"
-                INSERT INTO UZYTKOWNICY (login, haslo, rola)
-                VALUES ('admin', 'Admin@1', 'A'
-                );";
+                INSERT OR IGNORE INTO UZYTKOWNICY (LOGIN, HashHaslo, ROLA)
+                VALUES ('admin', @hash, 'A');
+            ";
+                command.Parameters.AddWithValue("@hash", hashAdmin);
                 command.ExecuteNonQuery();
 
 
@@ -50,19 +55,19 @@ namespace App1.Baza
         {
             var cmd = connection.CreateCommand();
 
-            cmd.CommandText = "DELETE FROM WERSZA_BD;";
+            cmd.CommandText = "DELETE FROM WERSJA_BD;";
             cmd.ExecuteNonQuery();
 
-            cmd.CommandText = "INSERT INTO WERSZA_BD (WERSZA) VALUES (@wersja);";
+            cmd.CommandText = "INSERT INTO WERSJA_BD (WERSJA) VALUES (@wersja);";
             cmd.Parameters.AddWithValue("@wersja", wersja);
             cmd.ExecuteNonQuery();
         }
         public static string HashHaslo(string haslo)
         {
-            using var sha = SHA256.Create();
+            //using var sha = SHA256.Create();
             byte[] bytes = Encoding.UTF8.GetBytes(haslo);
             byte[] hash = SHA256.HashData(bytes);
-            return Convert.ToBase64String(hash);
+            return Convert.ToHexString(hash);
         }
     }
 }

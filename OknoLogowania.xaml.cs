@@ -1,11 +1,12 @@
-﻿using Microsoft.Data.Sqlite;
+﻿using App1.Baza;
+using Microsoft.Data.Sqlite;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Windows.Graphics;
-using Microsoft.UI.Windowing;
 
 namespace App1
 {
@@ -14,6 +15,7 @@ namespace App1
         public OknoLogowania()
         {
             this.InitializeComponent();
+
             // ustawienie rozmiaru okna w WinUI 3
             var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
             var windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hwnd);
@@ -28,40 +30,39 @@ namespace App1
 
             using var polaczenie = new SqliteConnection("Data Source=baza.db");
             polaczenie.Open();
+
+            // pobieramy hash z bazy dla podanego loginu
             var polecenie = new SqliteCommand(
-                    "SELECT COUNT(*) FROM UZYTKOWNICY WHERE LOGIN=@login AND HashHaslo=@haslo",
-                    polaczenie
-                );
+                "SELECT HashHaslo FROM UZYTKOWNICY WHERE LOGIN=@login",
+                polaczenie
+            );
+            polecenie.Parameters.AddWithValue("@login", login);
+
+            var hashZBazy = polecenie.ExecuteScalar()?.ToString();
+
+            // porównanie hashy w formacie hex
+            if (hashZBazy != null && hashZBazy.Equals(Konstruktor.HashHaslo(haslo), StringComparison.OrdinalIgnoreCase))
             {
-                
+                ZalogowanyUzytkownik.Login = login;
+                ZalogowanyUzytkownik.CzyAdmin = SprawdzCzyAdmin(login);
 
-                
-                polecenie.Parameters.AddWithValue("@login", login);
-                polecenie.Parameters.AddWithValue("@haslo", haslo);
+                // otwieramy główne okno
+                MainWindow glowneOkno = new();
+                glowneOkno.Activate();
 
-                var wynik = polecenie.ExecuteScalar();
-                long ilosc = Convert.ToInt64(wynik ?? 0);
-
-                if (ilosc == 1)
+                this.Close(); // zamykamy okno logowania
+            }
+            else
+            {
+                var dialog = new ContentDialog()
                 {
-                    ZalogowanyUzytkownik.Login = login;
-                    ZalogowanyUzytkownik.CzyAdmin = SprawdzCzyAdmin(login);
+                    Title = "Błąd logowania",
+                    Content = "Nieprawidłowy login lub hasło",
+                    CloseButtonText = "OK",
+                    XamlRoot = this.Content.XamlRoot // ✅ konieczne w WinUI 3
+                };
 
-                    MainWindow glowneOkno = new();
-                    glowneOkno.Activate();
-                    this.Close();
-                }
-                else
-                {
-                    var dialog = new ContentDialog()
-                    {
-                        Title = "Błąd logowania",
-                        Content = "Nieprawidłowy login lub hasło",
-                        CloseButtonText = "OK"
-                    };
-
-                    await dialog.ShowAsync(); // ✅ użycie await
-                }
+                await dialog.ShowAsync();
             }
         }
 
@@ -77,7 +78,7 @@ namespace App1
             polecenie.Parameters.AddWithValue("@login", login);
 
             var rola = polecenie.ExecuteScalar()?.ToString();
-            return rola == "A";
+            return rola == "A"; // zgodnie z tym, co dodaliśmy w Konstruktor.Init()
         }
     }
 
