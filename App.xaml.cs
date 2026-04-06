@@ -32,7 +32,10 @@ namespace App1
         {
             this.InitializeComponent();
         }
-
+        public static class Ustawienia
+        {
+            public const string SciezkaDB = "Data Source=baza.db";
+        }
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
             // 1️⃣ Inicjalizacja bazy danych
@@ -44,85 +47,3 @@ namespace App1
         }
     }
 }
-
-
-/*
-namespace App1
-{
-    /// <summary>
-    /// Provides application-specific behavior to supplement the default Application class.
-    /// </summary>
-    public partial class App : Application
-    {
-        private Window? _window;
-
-        /// <summary>
-        /// Initializes the singleton application object.  This is the first line of authored code
-        /// executed, and as such is the logical equivalent of main() or WinMain().
-        /// </summary>
-        public App()
-        {
-            InitializeComponent();
-        }
-
-        /// <summary>
-        /// Invoked when the application is launched.
-        /// </summary>
-        /// <param name="args">Details about the launch request and process.</param>
-        protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
-        {
-            Konstruktor.Init(); // <- baza i migracje gotowe
-            _window = new MainWindow();
-            _window.Activate();
-        }
-    }
-    // ===== Baza danych =====
-    public static class BazaDanych
-    {
-        
-
-        public static void Inicjalizuj()
-        {
-            using var connection = new SqliteConnection("Data Source=baza.db");
-            connection.Open();
-
-            var cmd = connection.CreateCommand();
-
-            // Tworzymy tabelę UZYTKOWNICY jeśli nie istnieje
-            cmd.CommandText = @"
-                CREATE TABLE IF NOT EXISTS UZYTKOWNICY (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    LOGIN TEXT NOT NULL,
-                    HashHaslo TEXT NOT NULL,
-                    ROLA TEXT
-                );
-            ";
-            cmd.ExecuteNonQuery();
-
-            // Dodanie konta admin przy pierwszym uruchomieniu
-            string hashAdmin = HashujHaslo("admin"); // domyślne hasło: admin
-            cmd.CommandText = @"
-                INSERT OR IGNORE INTO UZYTKOWNICY (LOGIN, HashHaslo, ROLA)
-                VALUES ('admin', @hash, 'A');
-            ";
-            cmd.Parameters.AddWithValue("@hash", hashAdmin);
-            cmd.ExecuteNonQuery();
-        }
-
-        // Hashowanie hasła SHA256
-        public static string HashujHaslo(string haslo)
-        {
-            byte[] bytes = Encoding.UTF8.GetBytes(haslo);
-            byte[] hash = SHA256.HashData(bytes);
-            return Convert.ToHexString(hash);
-        }
-    }
-
-    // ===== Użytkownik zalogowany =====
-    public static class ZalogowanyUzytkownik
-    {
-        public static string Login { get; set; } = string.Empty;
-        public static bool CzyAdmin { get; set; } = false;
-    }
-}
-*/

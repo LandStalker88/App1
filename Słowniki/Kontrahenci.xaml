@@ -1,9 +1,35 @@
 <Page
     x:Class="App1.Kontrahenci"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls">
 
-    <Grid>
+    <Grid Padding="10">
+        <StackPanel Spacing="10">
+            <TextBlock Text="Lista kontrahentów" FontSize="24" FontWeight="Bold"/>
+            <Button Content="Odśwież listę" Click="Odswiez_Click" Width="150"/>
 
+            <controls:DataGrid 
+                ItemsSource="{Binding Lista}"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                GridLinesVisibility="All"
+                ColumnWidth="Auto"
+                CanUserResizeColumns="True"
+                CanUserReorderColumns="True">
+
+                <controls:DataGrid.Columns>
+                    <controls:DataGridTextColumn Header="Kod"        Binding="{Binding KodKon}" Width="80"/>
+                    <controls:DataGridTextColumn Header="Data zmiany" Binding="{Binding DataZmiany}" Width="120"/>
+                    <controls:DataGridTextColumn Header="Nazwa"       Binding="{Binding Nazwa}" Width="200" MinWidth="150"/>
+                    <controls:DataGridTextColumn Header="Adres"       Binding="{Binding Adres}" Width="200" MinWidth="150"/>
+                    <controls:DataGridTextColumn Header="NIP"         Binding="{Binding Nip}" Width="120"/>
+                    <controls:DataGridTextColumn Header="REGON"       Binding="{Binding Regon}" Width="120"/>
+                    <controls:DataGridTextColumn Header="PESEL"       Binding="{Binding Pesel}" Width="120"/>
+                    <controls:DataGridTextColumn Header="VAT"         Binding="{Binding Vat}" Width="80"/>
+                    <controls:DataGridTextColumn Header="KRS"         Binding="{Binding Krs}" Width="120"/>
+                </controls:DataGrid.Columns>
+            </controls:DataGrid>
+        </StackPanel>
     </Grid>
 </Page>

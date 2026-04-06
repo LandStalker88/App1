@@ -7,9 +7,10 @@ namespace App1.Baza
 {
     public static class Konstruktor
     {
+        
         public static void Init()
         {
-            using var connection = new SqliteConnection("Data Source=baza.db");
+            using var connection = new SqliteConnection(App.Ustawienia.SciezkaDB);
             connection.Open();
 
             var command = connection.CreateCommand();
@@ -29,7 +30,7 @@ namespace App1.Baza
                 command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS UZYTKOWNICY (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    LOGIN TEXT NOT NULL,
+                    LOGIN TEXT UNIQUE NOT NULL ,
                     HashHaslo TEXT NOT NULL,
                     ROLA Text
                 );";
@@ -41,10 +42,22 @@ namespace App1.Baza
                 command.CommandText = @"
                 INSERT OR IGNORE INTO UZYTKOWNICY (LOGIN, HashHaslo, ROLA)
                 VALUES ('admin', @hash, 'A');
-            ";
+                ";
                 command.Parameters.AddWithValue("@hash", hashAdmin);
                 command.ExecuteNonQuery();
 
+                command.CommandText = @"
+                CREATE TABLE IF NOT EXISTS kontrahenci (
+                kodkon integer,
+                datazmiany text,
+                nazwa test,
+                adres text,
+                nip text,
+                regon text,
+                pesel text,
+                vat text,
+                krs text);";
+                command.ExecuteNonQuery();
 
                 UstawWersje(connection, 1);
                 wersja = 1;
