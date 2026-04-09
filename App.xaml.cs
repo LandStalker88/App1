@@ -34,7 +34,8 @@ namespace App1
         }
         public static class Ustawienia
         {
-            public const string SciezkaDB = "Data Source=baza.db";
+            //public const string SciezkaDB = "Data Source=baza.db";
+            public const string SciezkaDB = "Data Source=C:\\Users\\pc\\source\\repos\\App1\\bin\\baza.db";
         }
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {

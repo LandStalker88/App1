@@ -1,0 +1,31 @@
+
+    <Page
+    x:Class="App1.Slowniki.Kontrahenci.DPS_Kontrahent"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Spacing="10" Padding="20">
+
+            <TextBlock Text="Nowy kontrahent" FontSize="24" FontWeight="Bold"/>
+
+            <TextBox x:Name="KodKonBox" Header="Kod"/>
+            <TextBox x:Name="DataZmianyBox" Header="Data zmiany"/>
+            <TextBox x:Name="NazwaBox" Header="Nazwa"/>
+            <TextBox x:Name="AdresBox" Header="Adres"/>
+            <TextBox x:Name="NipBox" Header="NIP"/>
+            <TextBox x:Name="RegonBox" Header="REGON"/>
+            <TextBox x:Name="PeselBox" Header="PESEL"/>
+            <TextBox x:Name="VatBox" Header="VAT"/>
+            <TextBox x:Name="KrsBox" Header="KRS"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+           <!--     <Button Content="Zapisz" Click="Zapisz_Click"/>
+                <Button Content="Anuluj" Click="Anuluj_Click"/>
+                -->
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+   

@@ -28,13 +28,16 @@ namespace App1.Baza
             if (wersja < 1)
             {
                 command.CommandText = @"
-                CREATE TABLE IF NOT EXISTS UZYTKOWNICY (
-                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    LOGIN TEXT UNIQUE NOT NULL ,
+                CREATE TABLE IF NOT EXISTS UZYTKOWNICY (              
+                    LOGIN TEXT  NOT NULL ,
                     HashHaslo TEXT NOT NULL,
-                    ROLA Text
-                );";
+                    ROLA Text );
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_UZYTKOWNICY1 
+                on UZYTKOWNICY(login);
+                ";
                 command.ExecuteNonQuery();
+
+
                 // Dodanie konta admin przy pierwszym uruchomieniu
                 string hashAdmin = HashHaslo("admin"); // domyślne hasło: admin
 
@@ -46,17 +49,22 @@ namespace App1.Baza
                 command.Parameters.AddWithValue("@hash", hashAdmin);
                 command.ExecuteNonQuery();
 
+
                 command.CommandText = @"
                 CREATE TABLE IF NOT EXISTS kontrahenci (
-                kodkon integer,
-                datazmiany text,
-                nazwa test,
-                adres text,
+                kodkon integer not null,
+                datazmiany text not null,
+                nazwa test not null,
+                adres text not null,
                 nip text,
                 regon text,
                 pesel text,
                 vat text,
-                krs text);";
+                krs text   
+                );
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_kontrahenci1
+                ON kontrahenci(kodkon, datazmiany);
+                ";
                 command.ExecuteNonQuery();
 
                 UstawWersje(connection, 1);

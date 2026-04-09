@@ -20,6 +20,20 @@ namespace App1
 
             WczytajDane();
         }
+        private void Dodaj_Click(object _, RoutedEventArgs _2)
+        {
+            // dodaj rekord do SQLite
+        }
+
+        private void Edytuj_Click(object _, RoutedEventArgs _2)
+        {
+            // edytuj zaznaczony rekord
+        }
+
+        private void Usun_Click(object _, RoutedEventArgs _2)
+        {
+            // usuń rekord
+        }
 
         // Handler przycisku „Odśwież listę”
         private void Odswiez_Click(object? _, RoutedEventArgs _2)
@@ -79,4 +93,7 @@ namespace App1
         public string Vat { get; set; } = "";
         public string Krs { get; set; } = "";
     }
+
 }
+
+ 

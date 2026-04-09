@@ -15,9 +15,12 @@
 
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Kontrolki\PrzyciskiCrud.xaml" />
     <None Remove="OknoLogowania.xaml" />
+    <None Remove="Slowniki\Kontrahenci\DPS_Kontrahent.xaml" />
   </ItemGroup>
   <ItemGroup>
+    <Page Remove="baza\PrzyciskiCrud.xaml" />
     <Page Remove="Kontrahenci.xaml" />
     <Page Remove="KsefSprzedaz.xaml" />
     <Page Remove="KsefZakup.xaml" />
@@ -60,6 +63,9 @@
     <Page Update="OknoLogowania.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Update="Kontrolki\PrzyciskiCrud.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <None Update="Słowniki\Kontrahenci.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
@@ -67,6 +73,9 @@
       <Generator>MSBuild:Compile</Generator>
     </None>
     <None Update="Ksef\KsefZakup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
+    <None Update="Słowniki\Kontrahenci\DPS_Kontrahent.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
   </ItemGroup>

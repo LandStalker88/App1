@@ -28,7 +28,7 @@ namespace App1
             string login = txtUzytkownik.Text.Trim();
             string haslo = txtHaslo.Password.Trim();
 
-            using var polaczenie = new SqliteConnection("Data Source=baza.db");
+            using var polaczenie = new SqliteConnection(App.Ustawienia.SciezkaDB);
             polaczenie.Open();
 
             // pobieramy hash z bazy dla podanego loginu
@@ -68,7 +68,7 @@ namespace App1
 
         private static bool SprawdzCzyAdmin(string login)
         {
-            using var polaczenie = new SqliteConnection("Data Source=baza.db");
+            using var polaczenie = new SqliteConnection(App.Ustawienia.SciezkaDB);
             polaczenie.Open();
 
             var polecenie = new SqliteCommand(
