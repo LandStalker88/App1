@@ -1,20 +1,25 @@
-﻿/*
+﻿ 
 using Microsoft.Data.Sqlite;
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
+
 namespace App1.Slowniki.Kontrahenci
 {
     public sealed partial class DPS_Kontrahent : Page
     {
-        public DPS_Kontrahent()
+        private Window _window;
+        public DPS_Kontrahent(Window window)
         {
             this.InitializeComponent();
+            _window = window;
             DataZmianyBox.Text = DateTime.Now.ToString("yyyy-MM-dd");
         }
+
 
         private void Zapisz_Click(object _, RoutedEventArgs _2)
         {
@@ -40,14 +45,13 @@ namespace App1.Slowniki.Kontrahenci
 
             cmd.ExecuteNonQuery();
 
-            // Powrót do listy
-            Frame.GoBack();
+            _window.Close();
         }
 
         private void Anuluj_Click(object _, RoutedEventArgs _2)
         {
-            Frame.GoBack();
+            _window.Close();
         }
     }
 }
-*/
+ 

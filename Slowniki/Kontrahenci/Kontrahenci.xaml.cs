@@ -1,47 +1,50 @@
-﻿
+﻿using App1.Slowniki.Kontrahenci;
+using Microsoft.Data.Sqlite;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
-using Microsoft.Data.Sqlite;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace App1
 {
     public sealed partial class Kontrahenci : Page
     {
-        // ViewModel po polsku – inicjalizacja inline
         public WidokKontrahentów VM { get; } = new WidokKontrahentów();
 
         public Kontrahenci()
         {
             this.InitializeComponent();
-
-            // Ustawienie DataContext dla bindingu
             this.DataContext = VM;
 
             WczytajDane();
         }
+
         private void Dodaj_Click(object _, RoutedEventArgs _2)
         {
-            // dodaj rekord do SQLite
+            var window = new Window();
+            window.Content = new DPS_Kontrahent(window);
+            window.Activate();
         }
 
         private void Edytuj_Click(object _, RoutedEventArgs _2)
         {
-            // edytuj zaznaczony rekord
+            // możesz wykorzystać VM.WybranyKontrahent
         }
 
         private void Usun_Click(object _, RoutedEventArgs _2)
         {
-            // usuń rekord
+            if (VM.WybranyKontrahent != null)
+            {
+                VM.Lista.Remove(VM.WybranyKontrahent);
+            }
         }
 
-        // Handler przycisku „Odśwież listę”
         private void Odswiez_Click(object? _, RoutedEventArgs _2)
         {
             WczytajDane();
         }
 
-        // Metoda pobierająca dane z bazy
         private void WczytajDane()
         {
             VM.Lista.Clear();
@@ -69,18 +72,38 @@ namespace App1
                     Krs = czytnik.IsDBNull(8) ? "" : czytnik.GetString(8)
                 });
             }
+
+            // ustaw pierwszy element jako wybrany
+            if (VM.Lista.Count > 0)
+            {
+                VM.WybranyKontrahent = VM.Lista[0];
+            }
         }
     }
 
-    // ViewModel po polsku – kolekcja inicjalizowana inline
-    public class WidokKontrahentów
+    public class WidokKontrahentów : INotifyPropertyChanged
     {
         public ObservableCollection<Kontrahent> Lista { get; } = [];
-        public WidokKontrahentów()
-        { }
+
+        private Kontrahent? _wybranyKontrahent;
+        public Kontrahent? WybranyKontrahent
+        {
+            get => _wybranyKontrahent;
+            set
+            {
+                _wybranyKontrahent = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void OnPropertyChanged([CallerMemberName] string? nazwa = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nazwa));
+        }
     }
 
-    // Model po polsku
     public class Kontrahent
     {
         public int KodKon { get; set; }
@@ -93,7 +116,4 @@ namespace App1
         public string Vat { get; set; } = "";
         public string Krs { get; set; } = "";
     }
-
 }
-
- 

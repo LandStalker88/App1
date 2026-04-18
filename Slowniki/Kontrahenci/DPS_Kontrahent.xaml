@@ -20,9 +20,9 @@
             <TextBox x:Name="KrsBox" Header="KRS"/>
 
             <StackPanel Orientation="Horizontal" Spacing="10">
-           <!--     <Button Content="Zapisz" Click="Zapisz_Click"/>
+                <Button Content="Zapisz" Click="Zapisz_Click"/>
                 <Button Content="Anuluj" Click="Anuluj_Click"/>
-                -->
+                
             </StackPanel>
 
         </StackPanel>

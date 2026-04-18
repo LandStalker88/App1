@@ -6,48 +6,63 @@
     xmlns:kontrolki="using:App1.Kontrolki">
 
     <Grid Padding="10">
-        <StackPanel Spacing="10">
-            <StackPanel Spacing="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
 
-                <kontrolki:PrzyciskiCrud 
-        KlikDodaj="Dodaj_Click"
-        KlikEdytuj="Edytuj_Click"
-        KlikUsun="Usun_Click"/>
+        <!-- LEWA STRONA -->
+        <StackPanel Grid.Column="0" Spacing="10">
 
-                <controls:DataGrid 
-        ItemsSource="{Binding Lista}"
-        AutoGenerateColumns="False"
-        IsReadOnly="True">
-
-                    <!-- kolumny -->
-
-                </controls:DataGrid>
-
-            </StackPanel>
-
+            <kontrolki:PrzyciskiCrud 
+                KlikDodaj="Dodaj_Click"
+                KlikEdytuj="Edytuj_Click"
+                KlikUsun="Usun_Click"/>
 
             <controls:DataGrid 
                 ItemsSource="{Binding Lista}"
+                SelectedItem="{Binding WybranyKontrahent, Mode=TwoWay}"
                 AutoGenerateColumns="False"
-                IsReadOnly="True"
-                GridLinesVisibility="All"
-                ColumnWidth="Auto"
-                CanUserResizeColumns="True"
-                CanUserReorderColumns="True"
-                CanUserSortColumns="True">
+                IsReadOnly="True">
 
                 <controls:DataGrid.Columns>
-                    <controls:DataGridTextColumn Header="Kod"        Binding="{Binding KodKon}" Width="80"/>
+                    <controls:DataGridTextColumn Header="Kod" Binding="{Binding KodKon}" Width="80"/>
                     <controls:DataGridTextColumn Header="Data zmiany" Binding="{Binding DataZmiany}" Width="120"/>
-                    <controls:DataGridTextColumn Header="Nazwa"       Binding="{Binding Nazwa}" Width="200" MinWidth="150"/>
-                    <controls:DataGridTextColumn Header="Adres"       Binding="{Binding Adres}" Width="200" MinWidth="150"/>
-                    <controls:DataGridTextColumn Header="NIP"         Binding="{Binding Nip}" Width="120"/>
-                    <controls:DataGridTextColumn Header="REGON"       Binding="{Binding Regon}" Width="120"/>
-                    <controls:DataGridTextColumn Header="PESEL"       Binding="{Binding Pesel}" Width="120"/>
-                    <controls:DataGridTextColumn Header="VAT"         Binding="{Binding Vat}" Width="80"/>
-                    <controls:DataGridTextColumn Header="KRS"         Binding="{Binding Krs}" Width="120"/>
+                    <controls:DataGridTextColumn Header="Nazwa" Binding="{Binding Nazwa}" Width="200"/>
                 </controls:DataGrid.Columns>
+
             </controls:DataGrid>
+        </StackPanel>
+
+        <!-- PRAWA STRONA -->
+        <StackPanel Grid.Column="1" Padding="20" Spacing="8">
+
+            <TextBlock Text="Szczegó³y" FontSize="18" FontWeight="Bold"/>
+
+            <TextBlock Text="Kod"/>
+            <TextBox Text="{Binding WybranyKontrahent.KodKon}" IsReadOnly="True"/>
+
+            <TextBlock Text="Nazwa"/>
+            <TextBox Text="{Binding WybranyKontrahent.Nazwa}"/>
+
+            <TextBlock Text="Adres"/>
+            <TextBox Text="{Binding WybranyKontrahent.Adres}"/>
+
+            <TextBlock Text="NIP"/>
+            <TextBox Text="{Binding WybranyKontrahent.Nip}"/>
+
+            <TextBlock Text="REGON"/>
+            <TextBox Text="{Binding WybranyKontrahent.Regon}"/>
+
+            <TextBlock Text="PESEL"/>
+            <TextBox Text="{Binding WybranyKontrahent.Pesel}"/>
+
+            <TextBlock Text="VAT"/>
+            <TextBox Text="{Binding WybranyKontrahent.Vat}"/>
+
+            <TextBlock Text="KRS"/>
+            <TextBox Text="{Binding WybranyKontrahent.Krs}"/>
+
         </StackPanel>
     </Grid>
 </Page>

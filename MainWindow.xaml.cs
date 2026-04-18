@@ -31,7 +31,7 @@ namespace App1
         }
         private void KsefZakup_Click(object sender, RoutedEventArgs e)
         {
-            foreach (TabViewItem item in MainTabView.TabItems)
+            foreach (var item in MainTabView.TabItems.OfType<TabViewItem>())
             {
                 if (item.Content is KsefZakup)
                 {
@@ -51,7 +51,7 @@ namespace App1
         }
         private void KsefSprzedaz_Click(object sender, RoutedEventArgs e)
         {
-            foreach (TabViewItem item in MainTabView.TabItems)
+            foreach (var item in MainTabView.TabItems.OfType<TabViewItem>())
             {
                 if (item.Content is KsefSprzedaz)
                 {
@@ -71,7 +71,7 @@ namespace App1
         }
         private void Kontrahenci_Click(object sender, RoutedEventArgs e)
         {
-            foreach (TabViewItem item in MainTabView.TabItems)
+            foreach (var item in MainTabView.TabItems.OfType<TabViewItem>())
             {
                 if (item.Content is Kontrahenci)
                 {
