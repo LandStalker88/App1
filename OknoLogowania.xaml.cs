@@ -87,4 +87,5 @@ namespace App1
         public static string Login { get; set; } = string.Empty;
         public static bool CzyAdmin { get; set; } = false;
     }
+
 }

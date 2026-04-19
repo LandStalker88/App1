@@ -18,6 +18,7 @@
     <None Remove="Kontrolki\PrzyciskiCrud.xaml" />
     <None Remove="OknoLogowania.xaml" />
     <None Remove="Slowniki\Kontrahenci\DPS_Kontrahent.xaml" />
+    <None Remove="Ustawienia\Czcionka.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Page Remove="baza\PrzyciskiCrud.xaml" />
@@ -78,6 +79,9 @@
     <None Update="Słowniki\Kontrahenci\DPS_Kontrahent.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
+    <Page Update="Ustawienia\Czcionka.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--

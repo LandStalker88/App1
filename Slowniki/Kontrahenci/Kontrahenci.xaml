@@ -37,7 +37,7 @@
         <!-- PRAWA STRONA -->
         <StackPanel Grid.Column="1" Padding="20" Spacing="8">
 
-            <TextBlock Text="Szczegó³y" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="Szczegó³y"  FontWeight="Bold"/>
 
             <TextBlock Text="Kod"/>
             <TextBox Text="{Binding WybranyKontrahent.KodKon}" IsReadOnly="True"/>

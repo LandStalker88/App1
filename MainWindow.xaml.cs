@@ -12,6 +12,7 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -28,6 +29,37 @@ namespace App1
             InitializeComponent();
             // Podpięcie zdarzenia zamykania zakładki
             MainTabView.TabCloseRequested += ZamykanieZakladek;
+            RootGrid.PointerWheelChanged += RootGrid_PointerWheelChanged;
+        }
+        private double _zoom = 1.0;
+        public void ApplyZoom(double zoom)
+        {
+            _zoom = zoom;
+
+            RootGrid.RenderTransform = new ScaleTransform
+            {
+                ScaleX = zoom,
+                ScaleY = zoom
+            };
+        }
+        private void ZoomChanged(object sender, RangeBaseValueChangedEventArgs e)
+        {
+            ApplyZoom(e.NewValue);
+        }
+        private void RootGrid_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
+        {
+            var ctrl =
+                Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control)
+                .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+
+            if (!ctrl)
+                return;
+
+            var delta = e.GetCurrentPoint(RootGrid).Properties.MouseWheelDelta > 0 ? 0.1 : -0.1;
+
+            _zoom = Math.Clamp(_zoom + delta, 0.8, 1.6);
+
+            ApplyZoom(_zoom);
         }
         private void KsefZakup_Click(object sender, RoutedEventArgs e)
         {
