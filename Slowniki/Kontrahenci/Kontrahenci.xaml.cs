@@ -2,14 +2,28 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using static App1.App;
 
 namespace App1
 {
-    public sealed partial class Kontrahenci : Page
+    public sealed partial class Kontrahenci : Page, IZoomable
     {
+        private double _zoom = 1.0;
+
+        public void ApplyZoom(double zoom)
+        {
+            _zoom = zoom;
+
+            ZoomContainer.Transform = new ScaleTransform
+            {
+                ScaleX = zoom,
+                ScaleY = zoom
+            };
+        }
         public WidokKontrahentów VM { get; } = new WidokKontrahentów();
 
         public Kontrahenci()

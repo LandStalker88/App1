@@ -50,5 +50,6 @@ namespace App1
                 mw.ApplyZoom(zoom);
             }
         }
+        
     }
 }

@@ -36,11 +36,11 @@ namespace App1
         {
             _zoom = zoom;
 
-            RootGrid.RenderTransform = new ScaleTransform
+            if (MainTabView.SelectedItem is TabViewItem tab &&
+                tab.Content is IZoomable zoomable)
             {
-                ScaleX = zoom,
-                ScaleY = zoom
-            };
+                zoomable.ApplyZoom(zoom);
+            }
         }
         private void ZoomChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
